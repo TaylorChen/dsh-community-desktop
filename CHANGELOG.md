@@ -13,4 +13,5 @@
 - Electron 升级至 `43.4.0`，完整依赖审计无已知漏洞。
 - 适配 Electron 43 内置 Node 对 Harness HMR 所需的 `--expose-internals` 启动参数。
 - 采用青蓝紫三色交织结社区图标，表达 Harness 的连接、编排与可组合能力。
+- 修复打包器遗漏 Harness peer/runtime 包的问题，并新增打包后依赖闭包检查。
 - 补齐 MIT License、第三方许可证声明、贡献指南、安全策略与 macOS CI。

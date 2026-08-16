@@ -14,8 +14,9 @@
   "scripts": {
     "start": "electron .",
     "audit": "npm audit --audit-level=high",
-    "check": "node --check main.js && node --check scripts/release-macos.mjs && node --check scripts/pack-icns.mjs",
-    "build:mac": "npm run check && CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac dmg zip --arm64",
+    "check": "node --check main.js && node --check scripts/release-macos.mjs && node --check scripts/pack-icns.mjs && node --check scripts/check-packaged-runtime.mjs",
+    "check:package": "node scripts/check-packaged-runtime.mjs",
+    "build:mac": "npm run check && CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac dmg zip --arm64 && npm run check:package",
     "release:mac": "npm run check && node scripts/release-macos.mjs"
   },
   "dependencies": {
@@ -41,6 +42,15 @@
       "LICENSE",
       "THIRD_PARTY_NOTICES.md",
       "licenses/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "node_modules/@deepseek-ai",
+        "to": "app/node_modules/@deepseek-ai",
+        "filter": [
+          "**/*"
+        ]
+      }
     ],
     "mac": {
       "category": "public.app-category.developer-tools",

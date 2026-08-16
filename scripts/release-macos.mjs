@@ -30,6 +30,10 @@ const result = spawnSync(builder, ['--mac', 'dmg', 'zip', '--arm64'], {
 if (result.error) throw result.error
 if (result.status !== 0) process.exit(result.status ?? 1)
 
+execFileSync(process.execPath, ['scripts/check-packaged-runtime.mjs'], {
+  stdio: 'inherit',
+})
+
 const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'))
 const artifacts = ['dmg', 'zip'].map((extension) =>
   path.resolve(`release/DSH-Community-Desktop-${pkg.version}-arm64.${extension}`),

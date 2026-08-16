@@ -14,9 +14,10 @@
 3. 执行 `npm ci`。
 4. 执行 `npm run audit`，完整依赖树不得包含高危或严重漏洞。Electron 虽属于构建依赖，但会进入最终应用，不得用 `--omit=dev` 排除。
 5. 执行 `npm run check`。
-6. 确认 `LICENSE`、`THIRD_PARTY_NOTICES.md` 与 `licenses/` 已包含在 `.app/Contents/Resources/app/`。
-7. 安装 `Developer ID Application` 证书。
-8. 配置以下任意一种 notarization 认证方式：
+6. 执行 `npm run check:package`，确认 Harness 的完整运行时依赖闭包已进入 `.app`。
+7. 确认 `LICENSE`、`THIRD_PARTY_NOTICES.md` 与 `licenses/` 已包含在 `.app/Contents/Resources/app/`。
+8. 安装 `Developer ID Application` 证书。
+9. 配置以下任意一种 notarization 认证方式：
    - `APPLE_API_KEY`、`APPLE_API_KEY_ID`、`APPLE_API_ISSUER`
    - `APPLE_ID`、`APPLE_APP_SPECIFIC_PASSWORD`、`APPLE_TEAM_ID`
    - `APPLE_KEYCHAIN`、`APPLE_KEYCHAIN_PROFILE`
