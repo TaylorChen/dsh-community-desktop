@@ -1,0 +1,87 @@
+{
+  "name": "dsh-community-desktop",
+  "productName": "DSH Community Desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DeepSeek Harness 的非官方社区版 macOS 桌面壳",
+  "author": "DSH Community Desktop contributors",
+  "main": "main.js",
+  "type": "commonjs",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "audit": "npm audit --audit-level=high",
+    "check": "node --check main.js && node --check scripts/release-macos.mjs && node --check scripts/pack-icns.mjs",
+    "build:mac": "npm run check && CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac dmg zip --arm64",
+    "release:mac": "npm run check && node scripts/release-macos.mjs"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh": "0.1.0-rc.6"
+  },
+  "devDependencies": {
+    "electron": "43.4.0",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "com.navidid.dsh-community-desktop",
+    "productName": "DSH Community Desktop",
+    "artifactName": "DSH-Community-Desktop-${version}-${arch}.${ext}",
+    "asar": false,
+    "npmRebuild": false,
+    "directories": {
+      "buildResources": "build",
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "package.json",
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md",
+      "licenses/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "icon": "build/icon.icns",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "dmg": {
+      "title": "DSH Community Desktop ${version}",
+      "contents": [
+        {
+          "x": 140,
+          "y": 220
+        },
+        {
+          "x": 410,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    }
+  },
+  "allowScripts": {
+    "@deepseek-ai/dsh-subprocess-local@0.1.0-rc.6": true,
+    "@google/genai@1.52.0": true,
+    "electron-winstaller@5.4.0": true,
+    "koffi@3.1.5": true,
+    "node-pty@1.1.0": true,
+    "protobufjs@7.6.5": true
+  }
+}

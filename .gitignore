@@ -1,0 +1,15 @@
+node_modules/
+release/
+build/icon.iconset/
+.DS_Store
+npm-debug.log*
+*.log
+.env*
+!.env.example
+*.cer
+*.key
+*.mobileprovision
+*.p12
+*.p8
+*.pem
+*.provisionprofile
